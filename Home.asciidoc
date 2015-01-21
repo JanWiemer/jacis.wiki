@@ -1,12 +1,11 @@
 #Java ACI Store 
 Transient and transactional store for Java objects.
 
-The name of the store is derived from the acronym ACID (Atomicity, Consistency, Isolation, Durability) describing the properties of transactions. The store is designed to fullfil the first three of these properties but not the Durability.
+The name of the store is derived from the acronym *ACID* (*A*tomicity, *C*onsistency, *I*solation, *D*urability) describing the properties of transactions. The store is designed to fulfill the first three of these properties but not the Durability.
 
 ## Quick Start
 
-
-First we create a simple example class of objects that shall be stored in a transactional store. The class implements the JacisCloneable interface to enable the store to clone the object without using Furthermore the class extends the AbstractReadOnlyModeSupportingObject (implementing the JacisReadonlyModeSupport interface). This means the object provides a secure read only mode. It is the responsibility of an object implementing the JacisReadonlyModeSupport interface to prevent any modification after the method switchToReadOnlyMode is called. The AbstractReadOnlyModeSupportingObject provides a checkWritable method throwing an exception if the object is in read only mode.
+First we create a simple example class of objects that shall be stored in a transactional store. The class implements the _JacisCloneable_ interface to enable the store to clone the object without using Furthermore the class extends the _AbstractReadOnlyModeSupportingObject_ (implementing the _JacisReadonlyModeSupport_ interface). This means the object provides a secure read only mode. It is the responsibility of an object implementing the _JacisReadonlyModeSupport_ interface to prevent any modification after the method _switchToReadOnlyMode_ is called. The _AbstractReadOnlyModeSupportingObject_ provides a _checkWritable_ method throwing an exception if the object is in read only mode.
 
 [source,java]
 ----
@@ -75,7 +74,7 @@ First we create a new Account:
 ----
 All modifications of objects have to be notified to the store explicitly (there is no automatic dirty checking).
 This is true for modifications as well as for creating new objects.
-In both cases the store is notified by calling the update method:
+In both cases the store is notified by calling the _update_ method:
 [source,java]
 ----
     store.update(account1.getName(), account1);
@@ -86,7 +85,7 @@ Afterwards all other transactions can see our new Account
 ----
     tx.commit();
 ----
-For our next transaction we use a helper method executing the passed code (as lambda expression) inside a transaction. We use this to deposit some money on our account. Note that the call of the update is again necessary. If we omit this call the change will be lost after commit (try it).
+For our next transaction we use a helper method executing the passed code (as lambda expression) inside a transaction. We use this to deposit some money on our account. Note that the call of the _update_ is again necessary. If we omit this call the change will be lost after commit (try it).
 [source,java]
 ----
     container.withLocalTx(() -> {
@@ -126,4 +125,3 @@ Again we check the balance of the Account to see that the transaction failed and
       System.out.println("balance of " + acc.getName() + ": " + acc.getBalance());
     });
 ----
-

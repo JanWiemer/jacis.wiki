@@ -5,6 +5,35 @@ The name of the store is derived from the acronym *ACID* (*A*tomicity, *C*onsist
 
 ## Quick Start
 
+The easiest way to use JACIS is to use e.g. gradle or another build tool that can manage maven repositories. The URL of a maven repository containing all JACIS releases is: *https://github.com/JanWiemer/jacisreleases/raw/master/maven-repository/*
+
+A sample gradle build file may look like:
+
+[source,java]
+----
+apply plugin: 'java'
+apply plugin: 'maven'
+sourceCompatibility = 1.8
+version = '1.0'
+group = 'org.jacisclientexample'
+jar {
+    manifest {
+        attributes 'Implementation-Title': 'Jacis Client Example',
+                   'Implementation-Version': 1.0,
+                   'Implementation-Vendor' : "Jan Wiemer"
+     }
+ }
+repositories {
+    mavenCentral()
+     maven {
+        url 'https://github.com/JanWiemer/jacisreleases/raw/master/maven-repository/'
+    }
+}
+dependencies {
+    compile group: 'org.jacis', name: 'jacis', version: '1.0'
+}
+----
+
 First we create a simple example class of objects that shall be stored in a transactional store. The class implements the _JacisCloneable_ interface to enable the store to clone the object without using Furthermore the class extends the _AbstractReadOnlyModeSupportingObject_ (implementing the _JacisReadonlyModeSupport_ interface). This means the object provides a secure read only mode. It is the responsibility of an object implementing the _JacisReadonlyModeSupport_ interface to prevent any modification after the method _switchToReadOnlyMode_ is called. The _AbstractReadOnlyModeSupportingObject_ provides a _checkWritable_ method throwing an exception if the object is in read only mode.
 
 [source,java]

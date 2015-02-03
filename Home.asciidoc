@@ -1,9 +1,8 @@
-#Java ACI Store 
-Transient and transactional store for Java objects.
+Java ACI Store - a transient and transactional store for Java objects.
 
-The name of the store is derived from the acronym *ACID* (*A*tomicity, *C*onsistency, *I*solation, *D*urability) describing the properties of transactions. The store is designed to fulfill the first three of these properties but not the Durability.
+The name JACIS of the store is derived from the acronym *ACID* (*A*tomicity, *C*onsistency, *I*solation, *D*urability) describing the properties of transactions. The store is designed to fulfill the first three of these properties but not the Durability.
 
-## Quick Start
+== Quick Start
 
 The easiest way to use JACIS is to use e.g. gradle or another build tool that can manage maven repositories. The URL of a maven repository containing all JACIS releases is: *https://github.com/JanWiemer/jacisreleases/raw/master/maven-repository/*
 
@@ -157,7 +156,7 @@ Again we check the balance of the Account to see that the transaction failed and
     });
 ----
 
-## Accessing a JACIS Store using the Stream API
+== Accessing a JACIS Store using the Stream API
 
 The API of the JACIS store provides access to the stored objects using a Java 8 type stream API.
 First we create some example objects to have some data to play around:
@@ -203,7 +202,7 @@ Now we show some examples how to use the stream API:
 ----
 
 
-## Tracked views
+== Tracked views
 
 Tracked views can be used to track values derived from the original stored object automatically up to date. This avoids the need to compute the values again and again. When creating the store the tracked views (implementing the _TrackedView<ObjectType>_ interface where _ObjectType_ is the class of the stored objects) are registered at the tracked view registry of the store. Later it is possible to access a snapshot of the tracked view by calling the _getView_ method at the tracked view registry. Note that the snapshot includes all changes done inside the transaction where it was taken and all committed changes by other transactions.
 

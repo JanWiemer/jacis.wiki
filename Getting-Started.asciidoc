@@ -1,39 +1,10 @@
-The easiest way to use JACIS is to use e.g. gradle or another build tool that can manage maven repositories. The URL of a maven repository containing all JACIS releases is: *https://github.com/JanWiemer/jacisreleases/raw/master/maven-repository/*
+Before starting tu implement an application using JACIS the steps described in the [[Installation]] chapter of this manual have to be done.
 
-A sample gradle build file may look like:
-
-[source,java]
-----
-apply plugin: 'java'
-apply plugin: 'maven'
-sourceCompatibility = 1.8
-version = '1.0'
-group = 'org.jacisclientexample'
-jar {
-    manifest {
-        attributes 'Implementation-Title': 'Jacis Client Example',
-                   'Implementation-Version': 1.0,
-                   'Implementation-Vendor' : "Jan Wiemer"
-     }
- }
-repositories {
-    mavenCentral()
-     maven {
-        url 'https://github.com/JanWiemer/jacisreleases/raw/master/maven-repository/'
-    }
-}
-dependencies {
-    compile group: 'org.jacis', name: 'jacis', version: '1.28'
-}
-----
-
-A little example project using JACIS con be found here: https://github.com/JanWiemer/jacisexampleprj[https://github.com/JanWiemer/jacisexampleprj]
-
-First we create a simple example class of objects that shall be stored in a transactional store. The class implements the _JacisCloneable_ interface to enable the store to clone the object without using Furthermore the class extends the _AbstractReadOnlyModeSupportingObject_ (implementing the _JacisReadonlyModeSupport_ interface). This means the object provides a secure read only mode. It is the responsibility of an object implementing the _JacisReadonlyModeSupport_ interface to prevent any modification after the method _switchToReadOnlyMode_ is called. The _AbstractReadOnlyModeSupportingObject_ provides a _checkWritable_ method throwing an exception if the object is in read only mode.
+Having this done we create a simple example class of objects that shall be stored in a transactional store. The class implements the _JacisCloneable_ interface to enable the store to clone the object without using Furthermore the class extends the _AbstractReadOnlyModeSupportingObject_ (implementing the _JacisReadonlyModeSupport_ interface). This means the object provides a secure read only mode. It is the responsibility of an object implementing the _JacisReadonlyModeSupport_ interface to prevent any modification after the method _switchToReadOnlyMode_ is called. The _AbstractReadOnlyModeSupportingObject_ provides a _checkWritable_ method throwing an exception if the object is in read only mode.
 
 [source,java]
 ----
-  public static class Account extends AbstractReadOnlyModeSupportingObject implements JacisCloneable<Account> {
+  public class Account extends AbstractReadOnlyModeSupportingObject implements JacisCloneable<Account> {
 
     private final String name;
     private long balance;
@@ -44,12 +15,7 @@ First we create a simple example class of objects that shall be stored in a tran
 
     @Override
     public Account clone() {
-      try {
-        Account clone = (Account) super.clone();
-        return clone;
-      } catch (CloneNotSupportedException e) { // can never happen
-        throw new InternalError("Failed to clone " + this + "! " + e);
-      }
+      return (Account) super.clone();
     }
 
     Account deposit(long amount) {
@@ -82,8 +48,8 @@ First we initialize a JACIS container:
 Now we create a store for our example object:
 [source,java]
 ----
-    JacisObjectTypeSpec<String, Account> objectTypeSpec = new JacisObjectTypeSpec<>(String.class, Account.class);
-    JacisStore<String, Account> store = container.createStore(objectTypeSpec);
+    JacisObjectTypeSpec<String, Account, Account> objectTypeSpec = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
+    JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
 ----
 Now we start a local transaction on the JACIS container (that means on all stores of this container):
 [source,java]

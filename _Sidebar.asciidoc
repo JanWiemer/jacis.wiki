@@ -1,4 +1,0 @@
-== JACIS Manual
-
-* Background[Background]
-* Getting Started

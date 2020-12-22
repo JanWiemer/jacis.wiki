@@ -38,6 +38,7 @@ repositories {
       }
        url jacisMavenUrl
     }
-}----
+}
+----
 
 A little example project using JACIS can be found here: https://github.com/JanWiemer/jacisexampleprj[https://github.com/JanWiemer/jacisexampleprj]

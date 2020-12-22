@@ -1,5 +1,5 @@
 Java ACI Store - a transient and transactional store for Java objects.
 
-The name JACIS of the store is derived from the acronym *ACID* (*A*tomicity, *C*onsistency, *I*solation, *D*urability) describing the properties of transactions. The store is designed to fulfill the first three of these properties but not the Durability.
+The name JACIS of the store is derived from the acronym *ACID* (**A**tomicity, **C**onsistency, **I**solation, **D**urability) describing the properties of transactions. The store is designed to fulfill the first three of these properties but not the Durability.
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Background[Background]__

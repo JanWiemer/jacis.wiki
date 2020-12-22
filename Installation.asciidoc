@@ -42,3 +42,7 @@ repositories {
 ----
 
 A little example project using JACIS can be found here: https://github.com/JanWiemer/jacisexampleprj[https://github.com/JanWiemer/jacisexampleprj]
+
+
+
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Getting-Started[Getting Started]__

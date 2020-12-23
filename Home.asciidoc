@@ -2,6 +2,8 @@
 
 The name JACIS of the store is derived from the acronym *ACID* (**A**tomicity, **C**onsistency, **I**solation, **D**urability) describing the properties of transactions. The store is designed to fulfill the first three of these properties but not the Durability (at least in the standard configuration).
 
+If you like to start hacking immediately you can directly jump to the https://github.com/JanWiemer/jacis/wiki/Background[Installation] chapter.
+
 == Motivation
 
 In the last decades Java became more and more popular specially for classical **enterprise applications**. The setting is often quite similar: a set of business objects is stored in a database, a server application accesses the data, implements the use cases and provides an interface (often REST) that a client (often WEB) can use to preset the business logic to the user. Most use cases provided by the system follow a similar pattern: first fetch the needed data from a database, then do the required operations on the data and finally update the changes in the database. Specially for this type of applications enterprise Java frameworks (JEE / https://jakarta.ee/[Jakarta EE]) are very strong. Matters of concurrency, consistency and visibility are mostly delegated to the database. The application is only responsible for the proper demarcation of the transaction boundaries. In JEE / Jakarta EE this can usually be done using annotations so the actual code can focus on the business logic. The approach works very well for the described application type and developers can become very productive using the JEE programming model.
@@ -13,8 +15,27 @@ As soon we are working concurrently with transient data we have to care about sy
 
 == Design Principles
 
-The idea of the JACIS project is to provide a solution to the problems described above and enable transactional access to transient data. A main goal is to keep the solution as simple as possible. This refers to the concepts, the internal structure of the code, the amount of external libraries and the usage (API) of the system. Even the selection of the features implemented fro the JACIS project was guided by this principle. It is not enough that a feature is desirable for the user, it also has to fit to the general concept and must not increase the complexity too much (an example of a feature that was excluded for this reasons is the serializable isolation level). Furthermore I try to avoid any kind of byte-code manipulation, code generation, reflection or other concepts introducing "magic" behavior. I neither want to use those concepts internally, nor force the applications using JACIS to do so. 
+The idea of the JACIS project is to provide a solution to the problems described above and enable transactional access to transient data. A main goal is to keep the solution as simple as possible. This refers to the concepts, the internal structure of the code, the amount of external libraries and the usage (API) of the system. Even the selection of the features implemented fro the JACIS project was guided by this principle. It is not enough that a feature is desirable for the user, it also has to fit to the general concept and must not increase the complexity too much (an example of a feature that was excluded for this reasons is the serializable isolation level). Furthermore I try to avoid any kind of byte-code manipulation, code generation, reflection or other concepts introducing "magic" behavior. I neither want to use those concepts internally, nor force the applications using JACIS to do so. The most important design principles:
 
+* Keep it simple and stupid (KISS).
+* Focus on core features with the possibility to extend them.
+* Keep dependencies on external libraries to a minimum (core functionality only uses standard Java and http://www.slf4j.org/[SLF4J] logging API).
+* Avoid code generation, byte-code manipulation (and even reflection if possible).
+* Verify functionality by automated unit tests (JUnit) executed in a continuous integration (CI) build (see https://github.com/JanWiemer/jacis/actions?query=workflow%3AJACIS-CI-Build[Jacis-CI-Build]).
+* Stay near to the standard Java code formatting guidelines (standard Eclipse settings, only tab-width and line-wrapping changed).
+* Avoid all warnings detected by Eclipse (Zero-Warning-Policy).
+
+== Semantic Versioning
+
+Starting with version 2.0.0 the JACIS project follows the https://semver.org/[semantic versioning] policy.
+In short a JACIS version number has three components: **MAJOR.MINOR.PATCH**.
+Depending on the changes the component version numbers are incremented as follows:
+
+* **MAJOR** version when you make **incompatible API changes**;
+* **MINOR** version when you add functionality in a **backwards compatible** manner;
+* **PATCH** version when you make **backwards compatible bug fixes**.
+
+Intermediate (not released) versions get the suffix **-SNAPSHOT**.
 
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Background[Background]__

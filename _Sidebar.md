@@ -2,5 +2,6 @@
 
 * [[Overview|Home]]
 * [[Background]]
-* [[Installation]]
+* [[Transactions]]
+* [[Concepts]]
 * [[Getting Started]]

@@ -1,1 +1,7 @@
+
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Atomicity.png[Atomicity,40%,40%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Consistency.png[Consistency,40%,40%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Isolation.png[Isolation,40%,40%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Durability.png[Durability,40%,40%]
+
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Concepts[Concepts]__

@@ -38,4 +38,4 @@ Depending on the changes the component version numbers are incremented as follow
 Intermediate (not released) versions get the suffix **-SNAPSHOT**.
 
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Background[Background]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Transactions[Transactions]__

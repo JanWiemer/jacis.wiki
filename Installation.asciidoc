@@ -1,3 +1,5 @@
+== Installation
+
 The easiest way to use JACIS is to use e.g. gradle or another build tool that can manage maven repositories.
 For JACIS the maven repository included in the GitHub packages is used.
 The URL of a this maven repository containing all JACIS releases is: https://maven.pkg.github.com/janwiemer/jacis

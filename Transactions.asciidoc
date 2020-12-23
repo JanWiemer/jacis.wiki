@@ -8,16 +8,16 @@ The definition of  **transaction** is a unit of "work" that is atomic meaning th
 |=== 
 | 
 .Figure 1: Atomicity
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Atomicity.png[Atomicity,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Atomicity.png[Atomicity,100%,100%]
 | 
 .Figure 2: Consistency
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Consistency.png[Consistency,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Consistency.png[Consistency,100%,100%]
 | 
 .Figure 3: Isolation
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Isolation.png[Isolation,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Isolation.png[Isolation,100%,100%]
 | 
 .Figure 4: Durability
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Durability.png[Durability,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Durability.png[Durability,100%,100%]
 |=== 
 
 * **Atomicity:** All modifications done in context of the transaction are performed in a single atomic operation. Either all modification are performed (after a commit) or none of them (after a rollback).
@@ -31,20 +31,20 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Durability.
 |=== 
 | 
 .Figure 1: Lost Update
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-LostUpdate.png[Lost Update,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-LostUpdate.png[Lost Update,100%,100%]
 | 
 .Figure 2: Dirty Read
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-DirtyRead.png[Dirty Read,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-DirtyRead.png[Dirty Read,100%,100%]
 | 
 .Figure 3: Non Repeatable Read
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-NonRepeatableRead.png[Non Repeatable Read,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-NonRepeatableRead.png[Non Repeatable Read,100%,100%]
 | 
 .Figure 4: Phantom Read
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-PhantomRead.png[Phanton Read,90%,90%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-PhantomRead.png[Phanton Read,100%,100%]
 |=== 
 
 
 .Figure 5: Isolation Levels
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Levels.png[Isolation Level,40%,40%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Levels.png[Isolation Level,70%,70%]
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Concepts[Concepts]__

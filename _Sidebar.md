@@ -1,6 +1,6 @@
 ### JACIS Manual
 
-* [[Overview][Main]]
+* [[Overview|Home]]
 * [[Background]]
 * [[Installation]]
 * [[Getting Started]]

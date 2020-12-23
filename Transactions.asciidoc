@@ -1,1 +1,1 @@
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Installation[Installation]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Concept[Concept]__

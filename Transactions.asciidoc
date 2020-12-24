@@ -50,7 +50,15 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Pha
 * The "Non Repeatable Read" phenomena (see figure 3) occurs when transaction A reads a value, transaction B modifies this value (and commits it) and then transaction A reads the value again. If transaction A now sees the new value changed by the other transaction the read was not repeatable.
 * The "Phantom Read" phenomena (see figure 4) occurs when transaction A reads some data according to a search condition. Meanwhile transaction B creates additional data that satisfies this search condition. If now transaction A would repeat the query it would get a different search result.
 
+The table in the following figure shows which isolation levels allow which phenomena to occur:
+
 .Figure 5: Isolation Levels
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Levels.png[Isolation Level,70%,70%]
+
+* The **SERIALIZABLE** isolation level is the strongest and forbids all of the phenomena described above.
+* The **REPEATABLE READ** isolation level forbids the "Loat Update", the "Dirty Read" and the "Non Repeatable Read" phenomena. Only the "Phantom Read" is permitted. 
+* The **READ COMMITTED** isolation level forbids the "Loat Update" and the "Dirty Read"  phenomena. The "Non Repeatable Read" and "Phantom Read" phenmena are permitted. 
+* The **READ UNCOMMITTED** isolation level only forbids the "Loat Update" phenomena. All others are permitted. 
+* The **SNAPSHOT ISOLATION** isolation level is sometimes defined in addition to the four levels. It is quite imilar to the REPEATABLE READ isolation level.
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Concepts[Concepts]__

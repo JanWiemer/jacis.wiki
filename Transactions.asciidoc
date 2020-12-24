@@ -1,6 +1,6 @@
 == Transactions
 
-The definition of  **transaction** is a unit of "work" that is atomic meaning that either all the work is done or nothing at all. The "work" usually includes the modification of shared resources, e.g. data stored in a database, but also data stored in a transient store. The modifications done in context of a transaction can either be committed or rolled back: a **commit** means that all modifications actually take place, a **rollback** means that all modifications are reverted. Transactions are typically characterized by the four ACID properties: Atomicity, Consistency, Isolation and Durability.
+The definition of  **transaction** is a unit of "work" that is atomic, meaning that either all the work is done, or nothing at all. The "work" usually includes the modification of shared resources, e.g. data stored in a database, but also data stored in a transient store. The modifications done in context of a transaction can either be committed or rolled back: a **commit** means that all modifications actually take place, a **rollback** means that all modifications are reverted. Transactions are typically characterized by the four ACID properties: Atomicity, Consistency, Isolation and Durability.
 
 === ACID Properties of a Transaction
 
@@ -22,10 +22,12 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/ACID-Durability.
 
 * **Atomicity:** All modifications done in context of the transaction are performed in a single atomic operation. Either all modification are performed (after a commit) or none of them (after a rollback).
 * **Consistency** The data modified by the transaction is in a consistent state before and after a transaction. The meaning what is consistent is depending on the application.
-* **Isolation** The concept of isolation means that the intermediate (possibly inconsistent) state of a transaction is invisible to other transactions. If this requirement is completely fulfilled the concurrent transactions appear as if they were executed one after another and therefore serialized. In a concurrent system it is not easy to fully guarantee this level of isolation. Since there is a inherent trade-off between isolation and  concurrency this is usually not desirable anyway. The isolation is discussed in the next section in more detail.
+* **Isolation** The concept of isolation means that the intermediate (possibly inconsistent) state of a transaction is invisible to other transactions. The isolation is discussed in the next section in more detail.
 * **Durability** This property means that the modifications of a transaction are persisted once a transaction is committed. This means that the changed data is still stored after a restart or a system failure.
 
 === Transaction Isolation
+
+The question what part of the work of one transaction can be seen by another transaction needs to be discussed in a bit more detail. The strongest concept of isolation requires that concurrent transaction always behave as if they were executed one after another. It is easy to imagine that this restricts the possibility to execute different transactions concurrently and this usually has impacts on the general performance. Mainly because of this trade-off between isolation and concurrency other levels of isolation have been defined. The idea is to relax the requirements of isolation in order to get a better overall performance. The http://www.contrib.andrew.cmu.edu/~shadow/sql/sql1992.txt[SQL-92] standard suggests four different isolation levels: **READ UNCOMMITTED**, **READ COMMITTED**, **REPEATABLE READ** and **SERIALIZABLE**. The strongest isolation level is called **SERIALIZABLE** since the transactions behave as executed in a serialized way one after another. The isolation level specifies the kind of phenomena that can occur during the execution of concurrent transactions.
 
 [cols="2*a"] 
 |=== 
@@ -43,6 +45,10 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Non
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-PhantomRead.png[Phanton Read,100%,100%]
 |=== 
 
+* The "Lost Update" phenomena (see figure 1) occurs when a transactions first read a value and update it depending on the current value. If now transaction A reads the value, then transaction B reads the value updates it and commits the new value, and finally transaction A updates and commits the value, the update done by transaction B is lost.
+* The "Dirty Read" phenomena (see figure 2) occurs when transaction A updates a value and transaction B sees this new value before it is committed (it may never get committed).
+* The "Non Repeatable Read" phenomena (see figure 3) occurs when transaction A reads a value, transaction B modifies this value (and commits it) and then transaction A reads the value again. If transaction A now sees the new value changed by the other transaction the read was not repeatable.
+* The "Phantom Read" phenomena (see figure 4) occurs when transaction A reads some data according to a search condition. Meanwhile transaction B creates additional data that satisfies this search condition. If now transaction A would repeat the query it would get a different search result.
 
 .Figure 5: Isolation Levels
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Levels.png[Isolation Level,70%,70%]

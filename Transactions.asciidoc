@@ -61,4 +61,23 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Lev
 * The **READ UNCOMMITTED** isolation level only forbids the "Loat Update" phenomena. All others are permitted. 
 * The **SNAPSHOT ISOLATION** isolation level is sometimes defined in addition to the four levels. It is quite imilar to the REPEATABLE READ isolation level.
 
+=== Solution Approaches
+
+There are different concepts that are usually combined to meet the ACID requirements of a transactional system:
+
+* Private workspace: Each transaction has a private workspace containing copies / snapshots of the entries accessed in this transaction. Updates are only done in the private workspace and written back only on commit (preventing dirty read).
+* Pessimistic read locking: entries read or updated by one transaction are locked for this transaction. Other transactions that want to read or update these entries have to wait until the first transaction is finished.
+* Pessimistic write locking: entries updated by one transaction are locked for this transaction. Other transactions that want to update these entries have to wait until the first transaction is finished.
+* Optimistic locking: if a transaction updates an entry it increases a version counter for this entry. If between the read of an entry and the commit of an update the version counter of the entry has changed an optimistic lock error is raised. This should be handled by rolling the whole transaction back and retrying it. 
+
+[cols="2*a"] 
+|=== 
+| 
+.Figure 1: Private Workspace Model
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-PrivateWorkspace.png[Private Workspace,100%,100%]
+| 
+.Figure 2: Optimistic Locking
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-OptimisticLockingpng[Optimistic Locking,100%,100%]
+|=== 
+
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Concepts[Concepts]__

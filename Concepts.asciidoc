@@ -28,6 +28,8 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-St
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step6.png[JACIS Concept Step 6,100%,100%]
 |=== 
 
+=== The Stored Objects
+
 From the description above it becomes clear that the objects stored in a JACIS store have to fulfill some requirements:
 
 * The objects in the stored are always accessed by a key meaning the objects are stored in the JACIS like in a Java +Map+.

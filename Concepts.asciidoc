@@ -2,7 +2,7 @@
 
 Here the basic concepts of the JACIS are described.
 
-[cols="3*a"] 
+[cols="2*a"] 
 |=== 
 | 
 .Step 1: Client calls get(X)

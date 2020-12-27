@@ -74,10 +74,10 @@ There are different concepts that are usually combined to meet the ACID requirem
 |=== 
 | 
 .Figure 1: Private Workspace Model
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-PrivateWorkspace.png[Private Workspace,100%,100%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-PrivateWorkspace.png[Private Workspace,100%,100%]
 | 
 .Figure 2: Optimistic Locking
-image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-OptimisticLockingpng[Optimistic Locking,100%,100%]
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-OptimisticLocking.png[Optimistic Locking,100%,100%]
 |=== 
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Concepts[Concepts]__

@@ -2,4 +2,27 @@
 
 Here the basic concepts of the JACIS are described.
 
+[cols="3*a"] 
+|=== 
+| 
+.Step 1: Client calls get(X)
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step1.png[JACIS Concept Step 1,100%,100%]
+| 
+.Step 2: Object X is cloned to TX
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step2.png[JACIS Concept Step 2,100%,100%]
+| 
+.Step 3: Object X(TX) is returned 
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step3.png[JACIS Concept Step 3,100%,100%]
+| 
+.Step 4: Client updates Object X(TX)
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step4.png[JACIS Concept Step 4,100%,100%]
+| 
+.Step 5: prepare TX: Object X is locked
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step5.png[JACIS Concept Step 5,100%,100%]
+| 
+.Step 6: commit TX: Object X(TX) cloned back to X
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step6.png[JACIS Concept Step 6,100%,100%]
+|=== 
+
+
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Installation[Installation]__

@@ -1,6 +1,8 @@
 == Concepts
 
 In this chapter the basic concepts behind the JACIS are described.
+First the basic idea how the JACIS is working is described.
+Afterwards some possibilities to extend the basic functionality are sketched.
 
 == Transaction Views and Optimistic Locking
 
@@ -27,6 +29,27 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-St
 .Step 6: commit TX: Object X(TX) cloned back to X
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step6.png[JACIS Concept Step 6,100%,100%]
 |=== 
+
+
+
+=== Cloning
+
+
+=== Read Only Mode
+
+=== Dirty Check
+
+=== The JACIS Object Adapter
+
+=== Transaction Listener 
+
+=== Modification Listener 
+
+=== Tracked Views
+
+=== Persistence Adapter
+
+=== Transaction Adapter
 
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Installation[Installation]__

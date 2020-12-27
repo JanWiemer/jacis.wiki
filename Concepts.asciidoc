@@ -30,7 +30,31 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-St
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-Step6.png[JACIS Concept Step 6,100%,100%]
 |=== 
 
+From the description above it becomes clear that the objects stored in a JACIS store have to fulfill some requirements:
 
+* The objects in the stored are always accessed by a key meaning the objects are stored in the JACIS like in a Java +Map+.
+* The objects have to be enclosed entities not directly or indirectly referring other objects stored in a JACIS store.
+  References between different objects stored in the JACIS stores have to be avoided. Instead only the key of the referred object should be stored.
+  To simplify the usage of the reference a get-method expecting the store containing the referred object as parameter can be provided.
+* The objects have to be "cloneable". By default the Java clone method is used meaning that the objects have to implement the +java.lang.Cloneable+ 
+  interface (or the +JacisCloneable+ interface) and provide a proper implementation of the +clone+ method. 
+  Note that the clone operation should clone the whole object representing the entry of the JACIS store (see above).
+  There is an extension mechanism allowing to use a different method to clone the objects (see below).
+
+=== The JACIS Container
+
+An application using the JACIS library may want to use more than one store for different types of objects.
+All stores used inside an application are stored in the JACIS container (class: +JacisContainer+).
+The JACIS container is also the API entry point. It provides the factory methods to create the stores used by the application.
+All stores obtained from a single JACIS container are handled together with in a single transaction.
+This means that a transaction is created for all stores in the container.
+Once the transaction is prepared / committed / rolled back all sub-transactions for the stores are prepared / committed / rolled back.
+
+=== Transaction Adapter
+
+The transaction adapter (interface: +JacisTransactionAdapter+) is passed to the constructor of the JACIS container. The default implementation expects to manage the transactions directly at the JACIS container. For this purpose the container provides a +beginLocalTransaction+ method returning an object representing the transaction (class: +JacisLocalTransaction+). This object provides the methods to prepare / commit / rollback the transaction.
+
+It is possible to pass another implementation of the transaction adapter interface to connect the JACIS container to a system managing global transactions. There is a abstract class prepared for Java Transaction API (JTA): +AbstractJacisTransactionAdapterJTA+. Implementations deviating from this class only have to overwrite the +getTransactionManager+ method to provide access to the +javax.transaction.TransactionManager+.
 
 === Cloning
 
@@ -48,8 +72,6 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Concept-St
 === Tracked Views
 
 === Persistence Adapter
-
-=== Transaction Adapter
 
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Installation[Installation]__

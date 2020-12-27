@@ -117,3 +117,5 @@ Again we check the balance of the Account to see that the transaction failed and
       System.out.println("balance of " + acc.getName() + ": " + acc.getBalance());
     });
 ----
+
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Accessing-Objects[Accessing Objects]__

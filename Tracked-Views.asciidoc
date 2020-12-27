@@ -1,5 +1,5 @@
 
-== Tracked views
+== Tracked Views
 
 Tracked views can be used to track values derived from the original stored object automatically up to date. This avoids the need to compute the values again and again. When creating the store the tracked views (implementing the _TrackedView<ObjectType>_ interface where _ObjectType_ is the class of the stored objects) are registered at the tracked view registry of the store. Later it is possible to access a snapshot of the tracked view by calling the _getView_ method at the tracked view registry. Note that the snapshot includes all changes done inside the transaction where it was taken and all committed changes by other transactions.
 

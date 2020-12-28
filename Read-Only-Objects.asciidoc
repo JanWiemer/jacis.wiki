@@ -65,5 +65,37 @@ Basically all normal access methods also exist suffix ``...ReadOnly`` returning 
 | Stream<TV> streamReadOnly(Predicate<TV> filter);  | Return all objects in the store matching the passed filter as a stream.
 |===   
 
+=== Examples Using Read Only Objects
+
+The following examples using read only objects use the same example data as in the 
+https://github.com/JanWiemer/jacis/wiki/Accessing-Objects[Accessing Objects] chapter (10 ``Account`` instances with different balance).
+
+[source,java]
+----
+    // Now we show some examples how to use read only objects:
+    container.withLocalTx(() -> {
+
+      // using stream methods (compute the total balance of all stored accounts):
+      System.out.println("total balance=" + store.streamReadOnly().mapToLong(Account::getBalance).sum());
+
+      // using a filter (count accounts with a balance > 500):
+      System.out.println("#>500=" + store.streamReadOnly(acc -> acc.getBalance() > 500).count());
+
+      // updating a read only object fails:
+      try {
+        store.update("account1", store.getReadOnly("account1").deposit(10));
+      } catch (ReadOnlyException e) {
+        System.out.println("caught expected Exception: " + e);
+      }
+
+      // looping through the elements (adding writing an output)
+      store.streamReadOnly().forEach(acc -> {
+        if (acc.getBalance() < 0) {
+          acc = store.get(acc.getName());
+          acc.deposit(42);
+        }
+      });
+    });
+----
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Dirty-Check[Dirty Check]__

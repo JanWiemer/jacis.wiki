@@ -13,6 +13,8 @@ The API of the JACIS store provides several methods to access the stored objects
 | int size();                               | Return the number of objects in the store.
 |===   
 
+For the examples below we use the same class for the store entry as in the 
+https://github.com/JanWiemer/jacis/wiki/Getting-Started[Getting Started] chapter.
 To show some of the access methods in action we first we create some example objects to have some data to play around:
 
 [source,java]

@@ -83,30 +83,38 @@ The object type spec (class: +JacisObjectTypeSpec+) contains all needed informat
 === Working with the Store
 
 Now we start a local transaction on the JACIS container (that means on all stores of this container):
+
 [source,java]
 ----
     JacisLocalTransaction tx = container.beginLocalTransaction();
 ----
+
 Now we can work with the store (inside a transaction) and create and update objects.
 First we create a new Account:
+
 [source,java]
 ----
     Account account1 = new Account("account1");
 ----
-All modifications of objects have to be notified to the store explicitly (there is no automatic dirty checking).
-This is true for modifications as well as for creating new objects.
-In both cases the store is notified by calling the _update_ method:
+
+All modifications of objects have to be notified to the store explicitly (there is no automatic dirty checking by default).
+This is true for modifications as well as for creating new objects. In both cases the store is notified by calling the +update+ method:
+
 [source,java]
 ----
     store.update(account1.getName(), account1);
 ----
+
 Enough for our first transaction. Now we commit the transaction.
 Afterwards all other transactions can see our new Account
+
 [source,java]
 ----
     tx.commit();
 ----
-For our next transaction we use a helper method executing the passed code (as lambda expression) inside a transaction. We use this to deposit some money on our account. Note that the call of the _update_ is again necessary. If we omit this call the change will be lost after commit (try it).
+
+For our next transaction we use a helper method executing the passed lambda expression inside a transaction. We use this to deposit some money on our account. Note that the call of the +update+ is necessary again. If we omit this call the change would be lost after commit (try it).
+
 [source,java]
 ----
     container.withLocalTx(() -> {
@@ -115,7 +123,9 @@ For our next transaction we use a helper method executing the passed code (as la
       store.update("account1", acc);
     });
 ----
-We use another transaction to check the balance of the Account:
+
+Now we use another transaction to check the balance of the Account:
+
 [source,java]
 ----
     container.withLocalTx(() -> {
@@ -123,7 +133,9 @@ We use another transaction to check the balance of the Account:
       System.out.println("balance of " + acc.getName() + ": " + acc.getBalance());
     });
 ----
+
 Finally we withdraw some money and simulate an exception causing the transaction to be rolled back:
+
 [source,java]
 ----
     try {
@@ -138,7 +150,9 @@ Finally we withdraw some money and simulate an exception causing the transaction
       // expected
     }
 ----
+
 Again we check the balance of the Account to see that the transaction failed and nothing is withdrawn:
+
 [source,java]
 ----
     container.withLocalTx(() -> {

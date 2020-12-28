@@ -46,18 +46,29 @@ Having this done we create a simple example class of objects that shall be store
   }
 ----
 
-First we initialize a JACIS container:
+=== Creating the Store
+
+As already mentioned the JACIS container is the starting point for all interactions with the JACIS.
+Therefore we First initialize a JACIS container:
 
 [source,java]
 ----
     JacisContainer container = new JacisContainer();
 ----
+
 Now we create a store for our example object:
+
 [source,java]
 ----
-    JacisObjectTypeSpec<String, Account, Account> objectTypeSpec = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
+    JacisObjectTypeSpec<String, Account, Account> objectTypeSpec = //
+        new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
     JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
 ----
+
+The object type spec...
+
+=== Working with the Store
+
 Now we start a local transaction on the JACIS container (that means on all stores of this container):
 [source,java]
 ----

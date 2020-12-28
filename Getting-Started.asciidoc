@@ -70,9 +70,12 @@ The object type spec (class: +JacisObjectTypeSpec+) contains all needed informat
 * The first type parameter declares the class of the keys (here: +String+).
 * The second type parameter declares the class of the stored objects visible to the outside (here: +Account+).
   This is the class of the objects in the TX-Views of the store which are also used by the application.
-* Internally the store could (depending on the cloning mechanism) store the objects in a different format 
+* Internally the store could (depending on the cloning mechanism) store the objects in a different format (see next point).
+  The class used internally to store the objects inside the store is given by the third type parameter.
+* The object adapter defining how the objects are cloned between the store and the TX-Views 
   (see chapter https://github.com/JanWiemer/jacis/wiki/Object-Adapter[Object Adapter]).
-  The class used internally to store the objects inside the store is given by the third type parameter. 
+* The dirtyobject adapter defining how the objects are cloned between the store and the TX-Views 
+  (see chapter https://github.com/JanWiemer/jacis/wiki/Object-Adapter[Object Adapter]).
 
 
 === Working with the Store

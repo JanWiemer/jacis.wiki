@@ -34,25 +34,26 @@ To show some of the access methods in action we first we create some example obj
 Now we show some examples how to use the stream API:
 [source,java]
 ----
-    // To cumulate values usually read only access is enough (this is possible without a transaction)
-    System.out.println("sum=" + store.streamReadOnly().mapToLong(acc -> acc.getBalance()).sum());
-
-    // streaming the objects starting with a filter
-    System.out.println("#>500=" + store.streamReadOnly(acc -> acc.getBalance() > 500).count());
-    
-    // as an example to modify some objects add 10% interest to each account with a positive balance
+    // Now we show some examples how to use the stream API:
     container.withLocalTx(() -> {
+      
+      // using stream methods (compute the total balance of all stored accounts):
+      System.out.println("total balance=" + store.stream().mapToLong(Account::getBalance).sum());
+      
+      // using a filter (count accounts with a balance > 500):
+      System.out.println("#>500=" + store.stream(acc -> acc.getBalance() > 500).count());
+      
+      // looping and updating (adding 10% interest to all accounts with a positive balance)
       store.stream(acc -> acc.getBalance() > 0).forEach(acc -> {
         store.update(acc.getName(), acc.deposit(acc.getBalance() / 10));
       });
+      
+      // output all accounts
+      String str = store.stream().//
+      sorted(Comparator.comparing(Account::getName)). //
+      map(acc -> acc.getName() + ":" + acc.getBalance()).//
+      collect(Collectors.joining(", "));
+      System.out.println("Accounts: " + str);
     });
-
-    // finally output all accounts
-    String str = store.streamReadOnly().//
-        sorted(Comparator.comparing(acc -> acc.getName())). //
-        map(acc -> acc.getName() + ":" + acc.getBalance()).//
-        collect(Collectors.joining(", "));
-    System.out.println("Accounts: " + str);
-  }
 ----
 

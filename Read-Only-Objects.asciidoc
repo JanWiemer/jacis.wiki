@@ -6,5 +6,46 @@ https://github.com/JanWiemer/jacis/wiki/Read-Only-Mode-Adapter[Read Only Mode Ad
 
 The default implementation of the read only mode adapter delegates switching the read only mode to the object itself. For this purpose the objects have to implement the ``JacisReadonlyModeSupport`` interface (declaring a ``switchToReadOnlyMode`` and a ``switchToReadWriteMode`` method). Usually the objects implement this interface by extending the abstract ``AbstractReadOnlyModeSupportingObject`` class. Doing this we only have to guarantee that all methods modifying the state of the object first call the ``checkWritable`` method dprovided by the abstract implementation.
 
+The following code snippet shows the ``Account`` class known from the https://github.com/JanWiemer/jacis/wiki/Getting-Started[Getting Started] chapter adapted to support the read only mode:
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Updating-Objects[Updating Objects]__
+[source,java]
+----
+  public class Account extends AbstractReadOnlyModeSupportingObject implements JacisCloneable<Account> {
+
+    private final String name;
+    private long balance;
+
+    public Account(String name) {
+      this.name = name;
+    }
+
+    @Override
+    public Account clone() {
+      return (Account) super.clone();
+    }
+
+    public Account deposit(long amount) {
+      checkWritable();
+      balance += amount;
+      return this;
+    }
+
+    public Account withdraw(long amount) {
+      checkWritable();
+      balance -= amount;
+      return this;
+    }
+
+    public String getName() {
+      return name;
+    }
+
+    public long getBalance() {
+      return balance;
+    }
+
+  }
+----
+
+
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Dirty-Check[Dirty Check]__

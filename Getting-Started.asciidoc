@@ -1,12 +1,14 @@
 == Getting Started
 
-Before starting to implement an application using JACIS the steps described in the [[Installation]] chapter of this manual have to be done.
+Before starting to implement an application using JACIS the steps described in the https://github.com/JanWiemer/jacis/wiki/Installation[Installation] chapter of this manual have to be done.
 
-Having this done we create a simple example class of objects that shall be stored in a transactional store. The class implements the _JacisCloneable_ interface to enable the store to clone the object without using Furthermore the class extends the _AbstractReadOnlyModeSupportingObject_ (implementing the _JacisReadonlyModeSupport_ interface). This means the object provides a secure read only mode. It is the responsibility of an object implementing the _JacisReadonlyModeSupport_ interface to prevent any modification after the method _switchToReadOnlyMode_ is called. The _AbstractReadOnlyModeSupportingObject_ provides a _checkWritable_ method throwing an exception if the object is in read only mode.
+=== Creating an Example Class
+
+Having this done we create a simple example class of objects that shall be stored in the store. The class implements the +JacisCloneable+ interface to enable the store to clone the object without using reflection to call the clone method.
 
 [source,java]
 ----
-  public class Account extends AbstractReadOnlyModeSupportingObject implements JacisCloneable<Account> {
+  public class Account implements JacisCloneable<Account> {
 
     private final String name;
     private long balance;
@@ -17,17 +19,19 @@ Having this done we create a simple example class of objects that shall be store
 
     @Override
     public Account clone() {
-      return (Account) super.clone();
+      try {
+        return (Account) super.clone();
+      } catch (CloneNotSupportedException e) {
+        throw new InternalError("Could not clone " + this.getClass().getName());
+      }
     }
 
-    Account deposit(long amount) {
-      checkWritable();
+    public Account deposit(long amount) {
       balance += amount;
       return this;
     }
 
     public Account withdraw(long amount) {
-      checkWritable();
       balance -= amount;
       return this;
     }
@@ -39,10 +43,11 @@ Having this done we create a simple example class of objects that shall be store
     public long getBalance() {
       return balance;
     }
-
   }
 ----
+
 First we initialize a JACIS container:
+
 [source,java]
 ----
     JacisContainer container = new JacisContainer();

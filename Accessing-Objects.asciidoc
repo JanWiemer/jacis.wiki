@@ -4,15 +4,14 @@ The API of the JACIS store provides several methods to access the stored objects
 
 [cols="2*a"] 
 |=== 
-| boolean containsKey(K key);               | Check if the store contains an object.
-| TV get(K key);                            | Get the object for the passed key.
+| TV get(K key);                            | Return the object for the passed key.
 | List<TV> getAll();                        | Return all objects in the store as a List.
 | List<TV> getAll(Predicate<TV> filter);    | Return all objects matching the passed filter in the store as a List.
 | Stream<TV> stream();                      | Return all objects in the store as a stream.
 | Stream<TV> stream(Predicate<TV> filter);  | Return all objects in the store matching the passed filter as a stream.
-| int size();                               | Rreturn the number of objects in the store.
-|=== 
-  
+| boolean containsKey(K key);               | Check if the store contains an object.
+| int size();                               | Return the number of objects in the store.
+|===   
 
 To show some of the access methods in action we first we create some example objects to have some data to play around:
 

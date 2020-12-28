@@ -161,4 +161,31 @@ Again we check the balance of the Account to see that the transaction failed and
     });
 ----
 
+=== A Look on Isolation
+
+Finally we would like to examine if modification done by one transaction can not be seen by another transaction as long as the first transaction is not committed. Since the active transaction is associated with the thread we have to start a second thread to start the second transaction ():
+
+[source,java]
+----
+    JacisLocalTransaction tx1 = container.beginLocalTransaction();
+    Account acc = store.get("account1");
+    System.out.println("balance of " + acc.getName() + " before TX: " + acc.getBalance());
+    acc.deposit(1000);
+    store.update(acc.getName(), acc);
+    System.out.println("balance of " + acc.getName() + " in TX-1 " + acc.getBalance());
+    Thread thread = new Thread() {
+      @Override
+      public void run() {
+        JacisLocalTransaction tx2 = container.beginLocalTransaction();
+        System.out.println("balance of " + acc.getName() + " in TX-2: " + store.get("account1").getBalance());
+        tx2.commit();
+      }
+    };
+    thread.start();
+    thread.join();
+    tx1.commit();
+  }
+----
+
+
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Accessing-Objects[Accessing Objects]__

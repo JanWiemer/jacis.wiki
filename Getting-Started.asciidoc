@@ -65,7 +65,15 @@ Now we create a store for our example object:
     JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
 ----
 
-The object type spec...
+The object type spec (class: +JacisObjectTypeSpec+) contains all needed information about the objects to store:
+
+* The first type parameter declares the class of the keys (here: +String+).
+* The second type parameter declares the class of the stored objects visible to the outside (here: +Account+).
+  This is the class of the objects in the TX-Views of the store which are also used by the application.
+* Internally the store could (depending on the cloning mechanism) store the objects in a different format 
+  (see chapter https://github.com/JanWiemer/jacis/wiki/Object-Adapter[Object Adapter]).
+  The class used internally to store the objects inside the store is given by the third type parameter. 
+
 
 === Working with the Store
 

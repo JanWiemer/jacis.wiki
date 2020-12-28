@@ -4,7 +4,7 @@ Before starting to implement an application using JACIS the steps described in t
 
 === Creating an Example Class
 
-Having this done we create a simple example class of objects that shall be stored in the store. The class implements the +JacisCloneable+ interface to enable the store to clone the object without using reflection to call the clone method.
+Having this done we create a simple example class of objects that shall be stored in the store. The class implements the ``JacisCloneable`` interface to enable the store to clone the object without using reflection to call the clone method.
 
 [source,java]
 ----
@@ -65,10 +65,10 @@ Now we create a store for our example object:
     JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
 ----
 
-The object type spec (class: +JacisObjectTypeSpec+) contains all needed information about the objects to store:
+The object type spec (class: ``JacisObjectTypeSpec``) contains all needed information about the objects to store:
 
-* The first type parameter declares the class of the keys (here: +String+).
-* The second type parameter declares the class of the stored objects visible to the outside (here: +Account+).
+* The first type parameter declares the class of the keys (here: ``String``).
+* The second type parameter declares the class of the stored objects visible to the outside (here: ``Account``).
   This is the class of the objects in the TX-Views of the store which are also used by the application.
 * Internally the store could (depending on the cloning mechanism) store the objects in a different format (see next point).
   The class used internally to store the objects inside the store is given by the third type parameter.
@@ -98,7 +98,7 @@ First we create a new Account:
 ----
 
 All modifications of objects have to be notified to the store explicitly (there is no automatic dirty checking by default).
-This is true for modifications as well as for creating new objects. In both cases the store is notified by calling the +update+ method:
+This is true for modifications as well as for creating new objects. In both cases the store is notified by calling the ``update`` method:
 
 [source,java]
 ----
@@ -113,7 +113,7 @@ Afterwards all other transactions can see our new Account
     tx.commit();
 ----
 
-For our next transaction we use a helper method executing the passed lambda expression inside a transaction. We use this to deposit some money on our account. Note that the call of the +update+ is necessary again. If we omit this call the change would be lost after commit (try it).
+For our next transaction we use a helper method executing the passed lambda expression inside a transaction. We use this to deposit some money on our account. Note that the call of the ``update`` is necessary again. If we omit this call the change would be lost after commit (try it).
 
 [source,java]
 ----

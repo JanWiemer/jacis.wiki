@@ -74,9 +74,11 @@ The object type spec (class: +JacisObjectTypeSpec+) contains all needed informat
   The class used internally to store the objects inside the store is given by the third type parameter.
 * The object adapter defining how the objects are cloned between the store and the TX-Views 
   (see chapter https://github.com/JanWiemer/jacis/wiki/Object-Adapter[Object Adapter]).
-* The dirtyobject adapter defining how the objects are cloned between the store and the TX-Views 
-  (see chapter https://github.com/JanWiemer/jacis/wiki/Object-Adapter[Object Adapter]).
-
+  The default implementation uses Java cloning.
+* An optional extension defining how to do a dirty check for the objects 
+  (see chapter https://github.com/JanWiemer/jacis/wiki/Dirty-Check[Dirty Check]).
+* An optional extension defining how persist the modified objects on commit to have a durable representation
+  (see chapter https://github.com/JanWiemer/jacis/wiki/Persistence-Adapter[Persistence Adapter]).
 
 === Working with the Store
 

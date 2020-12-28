@@ -57,4 +57,4 @@ Now we show some examples how to use the stream API:
     });
 ----
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Updating-Objects[Updating Objects]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Modifying -Objects[Modifying Objects]__

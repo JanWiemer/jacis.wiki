@@ -34,20 +34,20 @@ To show some of the access methods in action we first we create some example obj
 Now we show some examples how to use the stream API:
 [source,java]
 ----
-    // Now we show some examples how to use the stream API:
+    // Now we show some examples how to use the stream API to access objects from the store:
     container.withLocalTx(() -> {
-      
+
       // using stream methods (compute the total balance of all stored accounts):
       System.out.println("total balance=" + store.stream().mapToLong(Account::getBalance).sum());
-      
+
       // using a filter (count accounts with a balance > 500):
       System.out.println("#>500=" + store.stream(acc -> acc.getBalance() > 500).count());
-      
-      // looping and updating (adding 10% interest to all accounts with a positive balance)
-      store.stream(acc -> acc.getBalance() > 0).forEach(acc -> {
-        store.update(acc.getName(), acc.deposit(acc.getBalance() / 10));
+
+      // looping through the elements (adding writing an output)
+      store.stream().forEach(acc -> {
+        System.out.println(" - account " + acc.getName() + ": balance = " + acc.getBalance());
       });
-      
+
       // output all accounts
       String str = store.stream().//
       sorted(Comparator.comparing(Account::getName)). //
@@ -57,3 +57,4 @@ Now we show some examples how to use the stream API:
     });
 ----
 
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Updating-Objects[Updating Objects]__

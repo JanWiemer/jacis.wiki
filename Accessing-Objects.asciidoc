@@ -2,7 +2,7 @@
 
 The API of the JACIS store provides several methods to access the stored objects. Here is a list of the most important access methods:
 
-[cols="2*a"] 
+[cols="m,a"] 
 |=== 
 | TV get(K key);                            | Return the object for the passed key.
 | List<TV> getAll();                        | Return all objects in the store as a List.

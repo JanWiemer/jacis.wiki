@@ -7,5 +7,15 @@ Sometimes it is desirable to avoid other commits to interfere with the collectio
 * The execution of **atomic** operations (suffix ``Atomic``) is synchronized with the commits and other atomic operations on the store they are called.
 * The execution of **global atomic** operations (suffix ``GlobalAtomic``) is synchronized with the commits and other atomic operations on the store they are called and the commits and global atomic operations on any other store.
 
+The API of the store provides some methods to execute atomic of global atomic operations:
+
+[cols="m,a"] 
+|=== 
+| void executeAtomic(Runnable atomicOperation);          | Execute the passed operation as an **atomic operation**.
+| <R> R computeAtomic(Supplier<R> atomicOperation);      | Execute the passed operation computing the returned result as an **atomic operation**.
+| void executeGlobalAtomic(Runnable atomicOperation);    | Execute the passed operation as a **global atomic operation**.
+| <R> R computeGlobalAtomic(Supplier<R> atomicOperation);| Execute the passed operation computing the returned result as a **global atomic operation**.
+|===   
+
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Metadata-Access[Metadata Access]__

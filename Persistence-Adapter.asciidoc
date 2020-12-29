@@ -1,0 +1,7 @@
+== Persistence Adapter
+
+* Interface: ``JacisPersistenceAdapter``` 
+* set at ``JacisObjectTypeSpec`` with method ``setPersistenceAdapter`` (default is ``null``, therefore no persistence)
+* Extension implementation: ``MicrostreamPersistenceAdapter``
+
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Transaction-Listener[Transaction Listener]__

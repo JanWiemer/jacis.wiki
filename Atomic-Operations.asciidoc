@@ -15,6 +15,8 @@ The API of the store provides some methods to execute atomic of global atomic op
 | <R> R computeAtomic(Supplier<R> atomicOperation);      | Execute the passed operation computing the returned result as an **atomic operation**.
 | void executeGlobalAtomic(Runnable atomicOperation);    | Execute the passed operation as a **global atomic operation**.
 | <R> R computeGlobalAtomic(Supplier<R> atomicOperation);| Execute the passed operation computing the returned result as a **global atomic operation**.
+| List<TV> getAllAtomic(Predicate<TV> filter);           | Collect the elements matching the filter as an **atomic operation**.
+| List<TV> getAllReadOnlyAtomic(Predicate<TV> filter);   | Collect the read only views of the elements matching the filter as an **atomic operation**.
 |===   
 
 

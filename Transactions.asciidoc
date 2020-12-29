@@ -45,10 +45,10 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Non
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-PhantomRead.png[Phanton Read,100%,100%]
 |=== 
 
-* The "Lost Update" phenomena (see figure 1) occurs when a transactions first read a value and update it depending on the current value. If now transaction A reads the value, then transaction B reads the value updates it and commits the new value, and finally transaction A updates and commits the value, the update done by transaction B is lost.
-* The "Dirty Read" phenomena (see figure 2) occurs when transaction A updates a value and transaction B sees this new value before it is committed (it may never get committed).
-* The "Non Repeatable Read" phenomena (see figure 3) occurs when transaction A reads a value, transaction B modifies this value (and commits it) and then transaction A reads the value again. If transaction A now sees the new value changed by the other transaction the read was not repeatable.
-* The "Phantom Read" phenomena (see figure 4) occurs when transaction A reads some data according to a search condition. Meanwhile transaction B creates additional data that satisfies this search condition. If now transaction A would repeat the query it would get a different search result.
+* The "Lost Update" phenomenon (see figure 1) occurs when a transactions first read a value and update it depending on the current value. If now transaction A reads the value, then transaction B reads the value updates it and commits the new value, and finally transaction A updates and commits the value, the update done by transaction B is lost.
+* The "Dirty Read" phenomeona (see figure 2) occurs when transaction A updates a value and transaction B sees this new value before it is committed (it may never get committed).
+* The "Non Repeatable Read" phenomenon (see figure 3) occurs when transaction A reads a value, transaction B modifies this value (and commits it) and then transaction A reads the value again. If transaction A now sees the new value changed by the other transaction the read was not repeatable.
+* The "Phantom Read" phenomenon (see figure 4) occurs when transaction A reads some data according to a search condition. Meanwhile transaction B creates additional data that satisfies this search condition. If now transaction A would repeat the query it would get a different search result.
 
 The table in the following figure shows which isolation levels allow which phenomena to occur:
 
@@ -56,9 +56,9 @@ The table in the following figure shows which isolation levels allow which pheno
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/TX-Isolation-Levels.png[Isolation Level,70%,70%]
 
 * The **SERIALIZABLE** isolation level is the strongest and forbids all of the phenomena described above.
-* The **REPEATABLE READ** isolation level forbids the "Loat Update", the "Dirty Read" and the "Non Repeatable Read" phenomena. Only the "Phantom Read" is permitted. 
+* The **REPEATABLE READ** isolation level forbids the "Loat Update", the "Dirty Read" and the "Non Repeatable Read" phenomenon. Only the "Phantom Read" is permitted. 
 * The **READ COMMITTED** isolation level forbids the "Loat Update" and the "Dirty Read"  phenomena. The "Non Repeatable Read" and "Phantom Read" phenmena are permitted. 
-* The **READ UNCOMMITTED** isolation level only forbids the "Loat Update" phenomena. All others are permitted. 
+* The **READ UNCOMMITTED** isolation level only forbids the "Loat Update" phenomenon. All others are permitted. 
 * The **SNAPSHOT ISOLATION** isolation level is sometimes defined in addition to the four levels. It is quite imilar to the REPEATABLE READ isolation level.
 
 === Solution Approaches

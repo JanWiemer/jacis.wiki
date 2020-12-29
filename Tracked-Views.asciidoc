@@ -1,9 +1,14 @@
 
 == Tracked Views
 
-Tracked views can be used to track values derived from the original stored object automatically up to date. This avoids the need to compute the values again and again. When creating the store the tracked views (implementing the _TrackedView<ObjectType>_ interface where _ObjectType_ is the class of the stored objects) are registered at the tracked view registry of the store. Later it is possible to access a snapshot of the tracked view by calling the _getView_ method at the tracked view registry. Note that the snapshot includes all changes done inside the transaction where it was taken and all committed changes by other transactions.
+Tracked views can be used to track values derived from the original stored object and automatically keep them up to date. This avoids the need to compute the values again and again. Possible use cases for this concept could be to track cumulated values based on the stored objects, or to track indexes mapping the value of a property of the stored objects to the set of keys of all objects with this value. 
 
-First we show an example of a tracked view tracking the total balance of all stored accounts:
+A tacked view has to implement the ``TrackedView<V>`` interface with the type parameter ``V`` set to the class of the object itself (if the stored objects have the class ``ObjectType`` the tracked view has to implement the ``TrackedView<ObjectType>`` interface). When creating the store all tracked views (instances of the view class) are registered at the tracked view registry of the store. The tracked view registry (class: ``TrackedViewRegistry``) can be accessed from the store by calling the ``getTrackedViewRegistry`` method. All modifications done (in the commit phase) to the objects in the store are tracked at all registered views by calling the ``trackModification`` method on the view instances. This method gets the old and the new value of the object as parameter so that the differences can be tracked. This ensures that the tracked view always reflects all committed changes done to objects in the store.
+
+If we access the view inside a transaction (by calling the ``getView`` method at the tracked view registry) a snapshot of the view is taken by creating a clone of the view. Changes committed by other transactions after the snapshot has been taken are not reflected by the snapshot. However before returning the snapshot to the caller it is updated by the changes already done in context of the current transaction. Therefore the differences of the the objects in the TX-View and the version of the object when they have been fetched from the store are tracked at the view snapshot (by calling the ``trackModification`` method). Once a snapshot of a view is taken the snapshot is stored for the current transaction and all modifications notified to the store by calling the ``update`` method are tracked at the stored snapshot to keep it up to date. Note that, even if an automatic  dirty check is configured, only modifications where **afterwards** the ``update`` method is called are tracked after taking the view snapshot.
+
+
+The following example of a tracked view is tracking the total balance of all stored accounts:
 
 [source,java]
 ----

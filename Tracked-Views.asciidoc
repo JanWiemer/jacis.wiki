@@ -36,7 +36,7 @@ First we show an example of a tracked view tracking the total balance of all sto
     public void checkView(List<Account> values) {
       long checkValue = values.stream().mapToLong(a -> a.getBalance()).sum();
       if (totalBalance != checkValue) {
-        throw new IllegalStateException("Corrupt view! Tracked value=" + totalBalance + " computed value=" + checkValue);
+        throw new IllegalStateException("Corrupt view! Tracked val=" + totalBalance + " check val=" + checkValue);
       }
     }
 

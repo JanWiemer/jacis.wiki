@@ -1,4 +1,23 @@
 == Object Adapter
 
+The concept of the JACIS is to provide a private workspace for each transaction - the TX-View - containing a transaction local copy of the original object. This includes the need to copy the objects to the TX-View and back to the store. By default this is done using the Java cloning mechanism but this default behavior can be adapted by setting a different object adapter at the object type specification for the store.
+
+An object adapter has to implement the ``JacisObjectAdapter`` interface and the instance of the object adapter is passed to the constructor of the object type specification (class: ``JacisObjectTypeSpec``). Alternatively it can also be set with the method ``setObjectAdapter``.
+
+As mentioned the default object adapter uses cloning to copy the objects between the store and the TX-Views. This implies that in both areas (store and TX-View) the objects are stored in the same format (as objects of the specified class). Generally this is not required for all implementations of the object adapter. It could also be possible to store the committed objects in a different form (e.g. in binary format or compressed). Note that in this case it is not possible to skip copying the objects by providing the object in read only mode. Therefore the object adapter is also responsible if and how read only objects can be provided avoiding the need to clone the objects. For the default implementation this has already been discussed in the https://github.com/JanWiemer/jacis/wiki/Read-Only-Objects[Read Only Objects] chapter.
+
+The following table methods have to be implemented to fulfill the ``JacisObjectAdapter`` interface
+(the type parameter ``TV`` defines the external type of the object in the TX-View, 
+ the type parameter ``CV`` defines the internal type of the comitted objects in the store):
+
+[cols="m,a"] 
+|=== 
+| TV cloneCommitted2WritableTxView(CV value);  | Clone a committed object to a writable TX-View of the object.
+| CV cloneTxView2Committed(TV value);          | Clone a writable TX-View of an object back to the store of committed objects.
+| TV cloneCommitted2ReadOnlyTxView(CV value);  | Clone or prepare a committed object to a read only TX-View of the object. 
+| TV cloneTxView2ReadOnlyTxView(TV value);     | Clone or prepare a TX-View of an object to a read only TX-View of the object.
+|===   
+
+Note that the JACIS project contains an additional example implementation of the object adapter based on Java Serialization: ``JacisJavaSerializationObjectAdapter``.
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Persistence-Adapter[Persistence Adapter]__

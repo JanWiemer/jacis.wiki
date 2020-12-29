@@ -7,6 +7,16 @@ A tacked view has to implement the ``TrackedView<V>`` interface with the type pa
 
 If we access the view inside a transaction (by calling the ``getView`` method at the tracked view registry) a snapshot of the view is taken by creating a clone of the view. Changes committed by other transactions after the snapshot has been taken are not reflected by the snapshot. However before returning the snapshot to the caller it is updated by the changes already done in context of the current transaction. Therefore the differences of the the objects in the TX-View and the version of the object when they have been fetched from the store are tracked at the view snapshot (by calling the ``trackModification`` method). Once a snapshot of a view is taken the snapshot is stored for the current transaction and all modifications notified to the store by calling the ``update`` method are tracked at the stored snapshot to keep it up to date. Note that, even if an automatic  dirty check is configured, only modifications where **afterwards** the ``update`` method is called are tracked after taking the view snapshot.
 
+[cols="2*a"] 
+|=== 
+| 
+.Tracked View: keeping it up-to-date
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-TrackedView1.png[JACIS Tracked View 1,100%,100%]
+| 
+.Traked View: taking a snapshot
+image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-TrackedView2.png[JACIS Tracked View 2,100%,100%]
+|=== 
+
 
 The following example of a tracked view is tracking the total balance of all stored accounts:
 

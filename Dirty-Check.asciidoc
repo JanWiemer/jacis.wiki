@@ -13,4 +13,26 @@ Therefore to use the default dirty check doing the following is enough:
 * let the stored objects extend the ``AbstractReadOnlyModeAndDirtyCheckSupportingObject`` and all modifying methods call the ``checkWritable`` method;
 * switch the default dirty check on by calling the ``setObjectBasedDirtyCheck`` method at the  ``JacisObjectTypeSpec`` of the store.
 
+[source,java]
+----
+    JacisContainer container = new JacisContainer();
+    JacisObjectTypeSpec<String, Account, Account> objectTypeSpec = //
+        new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
+    objectTypeSpec.setObjectBasedDirtyCheck(); // *** switch on automatic dirty check ***
+    JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
+
+    container.withLocalTx(() -> { // First we create a test account...
+      store.update("account1", new Account("account1").deposit(100));
+    });
+    container.withLocalTx(() -> { // Output balance before modification...
+      System.out.println("balance: " + store.get("account1").getBalance());
+    });
+    container.withLocalTx(() -> { // Modify the balance relying on dirty check
+      store.get("account1").deposit(500); // *** no update call! ***
+    });
+    container.withLocalTx(() -> { // Output balance after modification...
+      System.out.println("balance: " + store.get("account1").getBalance());
+    });
+----
+
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Tracked-Views[Tracked Views]__

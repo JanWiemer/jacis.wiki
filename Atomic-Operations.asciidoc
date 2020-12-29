@@ -20,4 +20,4 @@ The API of the store provides some methods to execute atomic of global atomic op
 |===   
 
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Metadata-Access[Metadata Access]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Other-Operations[Other Operations]__

@@ -98,4 +98,4 @@ https://github.com/JanWiemer/jacis/wiki/Accessing-Objects[Accessing Objects] cha
     });
 ----
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Dirty-Check[Dirty Check]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Atomic-Operations[Atomic Operations]__

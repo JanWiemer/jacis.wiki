@@ -76,7 +76,8 @@ Later it is possible to get a snapshot of the view either inside or without a tr
 [source,java]
 ----
     JacisContainer container = new JacisContainer();
-    JacisObjectTypeSpec<String, Account, Account> objectTypeSpec = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
+    JacisObjectTypeSpec<String, Account, Account> objectTypeSpec //
+        = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
     JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
 
     // First register the tracked view
@@ -109,9 +110,9 @@ Later it is possible to get a snapshot of the view either inside or without a tr
     });
 ----
 
-
 === Clustered Views
 
 Sometimes the tracked view itself contains quite a lot values (e.g. if used as an index). In this case a drawback of the approach described above is that each time we take a snapshot the whole view including all values have to be cloned. This can be quite a lot of effort if we only need some of the values stored in the view. As an improvement in such situations the concept of **clustered tracked views** was invented. The idea is that only those values have to be cloned that are really needed by the application accessing the view. We can see a clustered tracked view as a map assigning a key for a sub-view (a discriminator) to an actual tracked view. Clustered tracked views have to implement the ``TrackedViewClustered`` interface declaring the methods ``getSubViewKeys`` to get all sub-view keys and ``getSubView`` to access the sub-view for a key.
 
-To access the values the tracked view registry provides the method ``getSubView`` getting the sub-view key in addition to the view name as parameter.
+To access the values the tracked view registry provides the method ``getSubView`` getting the sub-view key in addition to the view name as parameter. If the values of the sub-view are accessed in this way only the sub-view id cloned for the transactions.
+

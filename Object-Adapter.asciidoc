@@ -6,7 +6,7 @@ An object adapter has to implement the ``JacisObjectAdapter`` interface and the 
 
 As mentioned the default object adapter uses cloning to copy the objects between the store and the TX-Views. This implies that in both areas (store and TX-View) the objects are stored in the same format (as objects of the specified class). Generally this is not required for all implementations of the object adapter. It could also be possible to store the committed objects in a different form (e.g. in binary format or compressed). Note that in this case it is not possible to skip copying the objects by providing the object in read only mode. Therefore the object adapter is also responsible if and how read only objects can be provided avoiding the need to clone the objects. For the default implementation this has already been discussed in the https://github.com/JanWiemer/jacis/wiki/Read-Only-Objects[Read Only Objects] chapter.
 
-The following table methods have to be implemented to fulfill the ``JacisObjectAdapter`` interface
+The following methods have to be implemented to fulfill the ``JacisObjectAdapter`` interface
 (the type parameter ``TV`` defines the external type of the object in the TX-View, 
  the type parameter ``CV`` defines the internal type of the comitted objects in the store):
 

@@ -1,6 +1,11 @@
 == Atomic Operations
 
-Getting a single object from the store is generally an atomic operation. All modifications done by other concurrent transactions are either committed or not. Technically the access on the value is synchronized with the commit operation on this store (only on the current store not all others). However if we access a whole collection of values this operation is no longer atomic by default. Between fetching two objects of the collection another transaction may commit nev values for those. This may lead to the phantom read phenomenon discussed in the https://github.com/JanWiemer/jacis/wiki/Transactions[Transactions] chapter.
+Getting a single object from the store is generally an atomic operation. All modifications done by other concurrent transactions are either committed or not. Technically the access on the value is synchronized with the commit operation on this store (only on the current store not all others). However if we access a whole collection of values this operation is no longer atomic by default. Between fetching two objects of the collection another transaction may commit new values for those. This may lead to the phantom read phenomenon discussed in the https://github.com/JanWiemer/jacis/wiki/Transactions[Transactions] chapter.
+
+Sometimes it is desirable to avoid other commits to interfere with the collection of values matching a certain condition. Sometimes even commits on other stores shall be avoided to guarantee a consistent view of the data. For this purpose the API provides two types of methods to execute some logic synchronized with the commits:
+
+* The execution of **atomic** operations (suffix ``Atomic``) is synchronized with the commits and other atomic operations on the store they are called.
+* The execution of **global atomic** operations (suffix ``GlobalAtomic``) is synchronized with the commits and other atomic operations on the store they are called and the commits and global atomic operations on any other store.
 
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Metadata-Access[Metadata Access]__

@@ -116,3 +116,4 @@ Sometimes the tracked view itself contains quite a lot values (e.g. if used as a
 
 To access the values the tracked view registry provides the method ``getSubView`` getting the sub-view key in addition to the view name as parameter. If the values of the sub-view are accessed in this way only the sub-view id cloned for the transactions.
 
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Object-Adapter[Object Adapter]__

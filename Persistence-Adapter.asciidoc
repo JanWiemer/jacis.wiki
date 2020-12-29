@@ -77,12 +77,10 @@ With this the following example shows how to use the persistence adapter:
       JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
       // check the objects are still in the store
       container.withLocalTx(() -> {
-        store.stream().forEach(acc -> System.out.println("account " + acc.getName() + ": balance = " + acc.getBalance()));
+        store.stream().forEach(acc -> System.out.println("balance(" + acc.getName() + ")= " + acc.getBalance()));
       });
       storageManager.close();
     }
 ----
-
-
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Transaction-Listener[Transaction Listener]__

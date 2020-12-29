@@ -10,7 +10,7 @@
   * [[Modifying Objects]]
   * [[Read Only Objects]]
   * [[Atomic Operations]]
-  * [[Metadata Access]]
+  * [[Other Operations]]
   * [[Dirty Check]]
   * [[Tracked Views]]
 * Extensions

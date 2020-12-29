@@ -9,6 +9,8 @@
   * [[Accessing Objects]]
   * [[Modifying Objects]]
   * [[Read Only Objects]]
+  * [[Atomic Operations]]
+  * [[Metadata Access]]
   * [[Dirty Check]]
   * [[Tracked Views]]
 * Extensions

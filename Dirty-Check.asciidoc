@@ -1,5 +1,16 @@
 == Dirty Check
 
+As already mentioned by default there is no automatic dirty check for JACIS. Modified objects in the TX-View of a transaction are only stored back to the original values if the store is explicitly notified about the modification by calling the ``update`` (or ``remove``) method. The reason is twofold:
 
+* A generic dirty check would require comparing the state of the committed object and the TX-View of the object e.g. by reflection which is a bit of magic and should be avoided according to the design principles (at least for the default version of the store).
+* During each commit (more exactly in the prepare phase) a dirty check has to traverse all objects in the TX-View of the transaction. Doing a complex compare operation (including reflection) for each object may become a bit of a performance problem.
+
+On the other hand a dirty check would prevent us from the danger to forget an ``update`` call after a modification (which could cause problems that are not easy to analyse). Therefore it is possible to extend the JACIS with a dirty check. A default version with the idea to mark the objects as dirty on each modification is already included and can simply be activated (see below). In the chapter https://github.com/JanWiemer/jacis/wiki/Custom-Dirty-Checks[Custom Dirty Checks] it is described how to extend a store with custom implementations of a dirty check.
+
+The default implementation of the dirty check (class: ``StoreEntryBasedDirtyCheck``) works with the idea to track a modification directly at the modified object. For this purpose the stored objects have to implement the ``JacisDirtyTrackingObject`` interface declaring a method `isDirty` to check if the object is dirty. It is very simple to implement this interface if we are anyway working with objects providing a read only mode by extending the ``AbstractReadOnlyModeSupportingObject`` class (see chapter https://github.com/JanWiemer/jacis/wiki/Read-Only-Objects[Read Only Objects]) since all modifying methods have to call the ``checkWritable`` method. The abstract class ``AbstractReadOnlyModeAndDirtyCheckSupportingObject`` extends the ``AbstractReadOnlyModeSupportingObject`` and additionally tracks that the object is dirty whenever the ``checkWritable`` method is called.
+
+Therefore to use the default dirty check doing the following is enough:
+* let the stored objects extend the ``AbstractReadOnlyModeAndDirtyCheckSupportingObject`` and all modifying methods call the ``checkWritable`` method;
+* switch the default dirty check on by calling the ``setObjectBasedDirtyCheck`` method at the  ``JacisObjectTypeSpec`` of the store.
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Tracked-Views[Tracked Views]__

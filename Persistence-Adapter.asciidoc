@@ -1,7 +1,32 @@
 == Persistence Adapter
 
-* Interface: ``JacisPersistenceAdapter``` 
-* set at ``JacisObjectTypeSpec`` with method ``setPersistenceAdapter`` (default is ``null``, therefore no persistence)
-* Extension implementation: ``MicrostreamPersistenceAdapter``
+The default version of the JACIS does not focus on the durability (the *D* from the ACID transaction properties. However it is possible to extend the store with a durable persistent storage of the committed objects. For this purpose the JACIS provides an extension point where different persistence frameworks can be attached to the store.
+
+=== The Persistence Adapter Extension Point
+
+An extension enabling the persistent storage of the objects is called **persistence adapter** and has to implement the ``JacisPersistenceAdapter`` interface. The persistence adapter can be set at the ``JacisObjectTypeSpec`` with method ``setPersistenceAdapter``. By default there is no persistence adapter set at the object type specification and nothing is persisted at all.
+
+The following methods have to be implemented to fulfill the ``JacisPersistenceAdapter`` interface:
+
+[cols="m,a"] 
+|=== 
+| void initializeStore(JacisStoreImpl<K, V, ?> store);  
+    | Called after the creation of the store to initialize the objects in the store from the persistent storage.
+      The objects could be stored using the normal API in the store, but it is also possible to use the ``initStoreNonTransactional`` methods.
+| void onModification(K key, V oldValue, V newValue, JacisTransactionHandle tx); 
+    | Inherited from the ``JacisModificationListener`` interface. The method is called for each object cloned back 
+      from a TX-View to the committed objects (see chapter https://github.com/JanWiemer/jacis/wiki/Modification-Listener[Modification Listener]).      
+| void prepareCommit(); 
+    | Called after the prepare phase for the store has been executed.
+| void commit(); 
+    | Called after the commit for the store has been executed.
+| void rollback(); 
+    | Called after a rollback for the store has been executed.
+|===   
+
+
+=== The Microstream Persistence Adapter
+
+One implementation of the persistence adapter is already shipped with the JACIS project, the ``MicrostreamPersistenceAdapter``. This extension uses the https://microstream.one/[MicroStream] framework to serialize the committed objects to the file system (or a different persistent storage). The advantage of the MicroStream serialization is that it serializes the Java objects (stored in the JACIS) as they are. There is no need to specify any metadata for any mapping to a persistent data structure (like object-relational mapping required e.g. for the Java Persistence API (JPA)). Another important feature, distinguishing it from the normal Java serialization, is that after modifications not the whole object graph, but only the changed objects have to be written again. More details regarding the features of the MicroStream framework con be found in the https://manual.docs.microstream.one/[MicroStream User Manual].
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Transaction-Listener[Transaction Listener]__

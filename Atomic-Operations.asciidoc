@@ -1,0 +1,4 @@
+== Atomic Operations
+
+
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Metadata-Access[Metadata Access]__

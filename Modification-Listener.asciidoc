@@ -40,4 +40,4 @@ To register a modification listener at a store it has to be passed as parameter 
     ...
 ----
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Read-Only-Mode-Adapter[Read Only Mode Adapter]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Object-Adapter[Object Adapter]__

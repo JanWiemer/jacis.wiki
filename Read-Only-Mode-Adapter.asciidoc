@@ -6,6 +6,17 @@ If a read only mode adapter is set and applicable for the object type, all commi
 
 One question that still has to be answered is what happens if a method with the ``...ReadOnly`` suffix is called when there is no read only mode adapter set, or it is not applicable for the stored objects. This is the case if we are using the default adapter but the objects are **not** implementing the ``JacisReadonlyModeSupport`` interface. By default the object adapter will clone and return the requested objects in this case. This way the caller can work with the objects without getting an error. The drawback is that we may not notice that we are working with read only objects but anyway clone al objects because we e.g. forgot to let the objects implement the required interface. Therefore the object adapter can be switched to a more strict mode where it will throw an exception (``ReadOnlyModeNotSupportedException``) if the request for read only objects can not be fulfilled. This is done by calling the ``setThrowIfMissingReadOnlyModeDetected`` at the ``JacisCloningObjectAdapter``.
 
+Custom implementations of the ``JacisStoreEntryReadOnlyModeAdapter`` have to implement the following methods (the type parameter ``V`` refers the value type of the stored objects):
+
+[cols="m,a"] 
+|=== 
+| boolean isApplicableTo(V value);   | Returns if the read only mode adapter can switch the mode for the passed object.
+| boolean isReadOnly(V value);       | Returns if the passed object is in read only mode.
+| V switchToReadOnlyMode(V value);   | Switch the passed object to read only mode and return the switched object.
+| V switchToReadWriteMode(V value);  | Switch the passed object to read write mode and return the switched object.
+|===   
+
+Note that the ``switch...`` methods return the switched object and this returned object is used by the object adapter calling the method. This enables the read only mode adapter to implement the read only mode by wrapping the object in a "read only wrapper" (similar to the ``java.util.Collections.unmodifiableList`` method).
 
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Custom-Dirty-Check[Custom Dirty Check]__

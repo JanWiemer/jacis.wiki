@@ -20,4 +20,4 @@ The following methods have to be implemented to fulfill the ``JacisObjectAdapter
 
 Note that the JACIS project contains an additional example implementation of the object adapter based on Java Serialization: ``JacisJavaSerializationObjectAdapter``.
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Persistence-Adapter[Persistence Adapter]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Read-Only-Mode-Adapter[Read Only Mode Adapter]__

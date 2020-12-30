@@ -15,10 +15,10 @@
   * [[Tracked Views]]
 * Extensions
   * [[Transaction Adapter]]
-  * [[Object Adapter]]
   * [[Persistence Adapter]]
   * [[Transaction Listener]]
   * [[Modification Listener]]
+  * [[Object Adapter]]
   * [[Read Only Mode Adapter]]
   * [[Custom Dirty Checks]]
 

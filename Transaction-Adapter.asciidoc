@@ -6,3 +6,5 @@ It is possible to pass another implementation of the transaction adapter interfa
 
 .Transaction Adapter
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-TransactionAdapter.png[JACIS Transaction Adapter,75%,75%]
+
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Persistence-Adapter[Persistence Adapter]__

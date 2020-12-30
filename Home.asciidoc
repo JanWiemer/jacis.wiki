@@ -38,5 +38,12 @@ Depending on the changes the component version numbers are incremented as follow
 
 Intermediate (not released) versions get the suffix **-SNAPSHOT**.
 
+The API of the JACIS consists on 
+
+* the public API of all classes that can be reached (via public API) from the ``JacisContainer`` class;
+* the interfaces / abstract classes that have to be implemented / extended to provide extensions;
+* the exceptions that may be thrown by the store.
+
+To simplify it all classes belonging to the API are annotated with the ``@JacisApi`` annotation.
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Transactions[Transactions]__

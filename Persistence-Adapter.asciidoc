@@ -44,14 +44,13 @@ With this the following example shows how to use the persistence adapter:
 
 [source,java]
 ----
+  public static void main(String[] args) {
     { // first start a container and a store with persistence
       JacisContainer container = new JacisContainer();
       JacisObjectTypeSpec<String, Account, Account> objectTypeSpec //
           = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
       // start a MicroStream storage manager
-      EmbeddedStorageManager storageManager = Configuration.Default() //
-          .createEmbeddedStorageFoundation() //
-          .createEmbeddedStorageManager();
+      EmbeddedStorageManager storageManager = createMicroStreamStorageManager();
       // setBase.createEmbeddedStorageManager();
       // set the persistence adapter extension using the storage manager
       objectTypeSpec.setPersistenceAdapter(new MicrostreamPersistenceAdapter<>(storageManager));
@@ -69,9 +68,7 @@ With this the following example shows how to use the persistence adapter:
       JacisObjectTypeSpec<String, Account, Account> objectTypeSpec //
           = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
       // start a MicroStream storage manager
-      EmbeddedStorageManager storageManager = Configuration.Default() //
-          .createEmbeddedStorageFoundation() //
-          .createEmbeddedStorageManager();
+      EmbeddedStorageManager storageManager = createMicroStreamStorageManager();
       // set the persistence adapter extension using the storage manager
       objectTypeSpec.setPersistenceAdapter(new MicrostreamPersistenceAdapter<>(storageManager));
       JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
@@ -81,6 +78,17 @@ With this the following example shows how to use the persistence adapter:
       });
       storageManager.close();
     }
+    System.exit(1);
+  }
+
+  private static EmbeddedStorageManager createMicroStreamStorageManager() {
+    EmbeddedStorageManager storageManager = Configuration.Default() //
+        .setBaseDirectory("var/data-dir")
+        .setBackupDirectory("var/backup-dir")
+        .createEmbeddedStorageFoundation() //
+        .createEmbeddedStorageManager();
+    return storageManager;
+  }
 ----
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Transaction-Listener[Transaction Listener]__

@@ -91,4 +91,25 @@ With this the following example shows how to use the persistence adapter:
   }
 ----
 
+It is also possible to read the MicroStream configuration from a configuration file:
+
+[source,java]
+----
+  protected static EmbeddedStorageManager createMicroStreamStorageManager() {
+    EmbeddedStorageManager storageManager = Configuration.LoadIni("microstream.ini") //
+        .createEmbeddedStorageFoundation() //
+        .createEmbeddedStorageManager();
+    return storageManager;
+  }
+----
+
+In this case e.g. the directories can be can be configured in the "microstream.ini" file (located in the classpath, e.g. in "src/main/resources"):
+
+[source,properties]
+----
+# file microstream.ini
+baseDirectory = var/data-dir
+backupDirectory = var/backup-dir
+----
+
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Transaction-Listener[Transaction Listener]__

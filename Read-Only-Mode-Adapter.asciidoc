@@ -1,0 +1,3 @@
+== Read Only Mode Adapter
+
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Custom-Dirty-Check[Custom Dirty Check]__

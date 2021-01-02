@@ -16,6 +16,7 @@
 * Extensions
   * [[Transaction Adapter]]
   * [[Persistence Adapter]]
+  * [[MicroStream Persistence Adapter]]
   * [[Transaction Listener]]
   * [[Modification Listener]]
   * [[Object Adapter]]

@@ -4,8 +4,13 @@ One implementation of the persistence adapter is already shipped with the JACIS 
 
 === Concept of the MicroStream Persistence Adapter
 
+Internally in JACIS the committed objects are stored in a ``java.util.HashMap``. The objects are independent and self contained, therefore  following the references of one entry we can never reach another one. In a typical application we have a huge amount of objects and quite small but very frequent transactions. Usually a single transaction only modifies a few objects. The goal is to keep the costs to store the modification of one object as well as the addition and deletion of objects constant. This means the time needed to update, insert or delete an object must not depending on the number of stored objects. Since storing a standard Java map or list in MicroStream does not guarantee constant time for adding or deleting objects the stored objects are organized in a specialized data-structure.
+
 .The MicroStreamPersistenceAdapter
 image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Extension-Microstream.png[JACIS Extension Microstream,75%,75%]
+
+The stored objects are stored in a doubly linked list. Therefore the objects are wrapped by a class (``MicrostreamStoreEntity``) also containing a link to the predecessor and the successor in the list. New objects are added at the head of the list obviously requiring only constant time. For deleted objects the references in the predecessor and successor have to be adapted which is also possible in constant time. The object set as root for the MicroStream storage (class: ``MicrostreamStoreRoot``) simply points to the first element in the list.
+
 
 === Using the MicroStream Persistence Adapter
 

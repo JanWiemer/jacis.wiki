@@ -18,11 +18,11 @@ All transaction listeners have to implement the ``JacisTransactionListener`` int
 | void afterRollback(JacisContainer container, JacisTransactionHandle tx); | Called after rolling  the transaction back.
 |===   
 
-If only a few of the six declared methods have to be implemented it is possible to extend the abstract ``JacisTransactionListenerAdapter`` class. This class provides an empty implementation for each of the six methods. Therefore derived classes only have to provide an implementation for the methods they want to overwrite. The following example shows a transaction listener logging after prepare, commit and rollback:
+Note that not all the six declared methods have to be implemented. Since the methods are declared with an empty default implementation we only have to provide an implementation for the methods they want to overwrite. The following example shows a transaction listener logging after prepare, commit and rollback:
 
 [source,java]
 ----
- public class ExampleJacisTransactionListener extends JacisTransactionListenerAdapter {
+ public class ExampleJacisTransactionListener implements JacisTransactionListener {
 
     @Override
     public void afterPrepare(JacisContainer container, JacisTransactionHandle tx) {

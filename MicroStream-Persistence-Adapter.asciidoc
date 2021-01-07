@@ -11,7 +11,11 @@ image:https://github.com/JanWiemer/jacis/blob/master/doc/images/JACIS-Extension-
 
 The stored objects are stored in a doubly linked list. Therefore the objects are wrapped by a class (``MicrostreamStoreEntity``) also containing a link to the predecessor and the successor in the list. New objects are added at the head of the list (obviously requiring only constant time). For deleted objects the references stored in the predecessor and successor objects have to be adapted. This is also possible in constant time. For the store a root object (class: ``MicrostreamStoreRoot``) simply points to the first element in the list.
 
-To find the wrapped objects in the linked list when an object in the store is modified the MicroStream persistence adapter stores the list entry for each store-key in a map (``key2entry``). During the commit phase of a transaction the modified entries are cloned back to the store. For each modified object the ``onModification`` method of the ``MicrostreamPersistenceAdapter`` is called. In this method the linked list is adapted and all modified list entries (also the wrapped objects where only the links to the successor or predecessor have been changed) are stored in a set (``objectsToStore``). Finally after the commit is finished for the store (in the ``commit`` method of the ``MicrostreamPersistenceAdapter``) the objects in this set are passed to the ``storeAll```method of the MicroStream embedded storage manager (``one.microstream.storage.types.StorageManager``).
+Each time an object in the JACIS is modified we have to find and update the wrapped objects in the linked list. This object has to be updated in the MicroStream storage (e.g. by calling the ``store`` on the ``one.microstream.storage.types.StorageManager``). Therefore the MicroStream persistence adapter stores the wrapped object (the linked list entry, class: ``MicrostreamStoreEntity``) for each store-key in a map (``key2entry``). During the commit phase of a transaction the modified entries are cloned back to the store. For each modified object the ``onModification`` method of the ``MicrostreamPersistenceAdapter`` is called. In this method the linked list is adapted and all modified list entries (also the wrapped objects where only the links to the successor or predecessor have been changed) are stored in a set. Finally after the commit is finished the objects in this set are passed to the ``storeAll`` method of the MicroStream storage manager to persist the changes.
+
+=== Structure of the MicroStream Persistence Adapter
+
+The MicroStream Persistence Adapter has two main components: the persistence adapter itself (class ``MicrostreamPersistenceAdapter``) and a class representing the MicroStream storage (class ``MicrostreamStorage``). For each store there exists an instance of the persistence adapter tracking the modifications for this store and maintaining the linked list of store entries. The MicroStream storage wrapps the access to the MicroStream API itself. Each instance of the MicroStream storage contains a MicroStream storage manager providing access to a persistence store. The persistence adapter is designed in a way that it is possible to use a single MicroStream storage manager for multiple MicroStream Persistence Adapter instances of multiple stores. The store root objects (``MicrostreamStoreRoot``) maintained by the persistent adapter instances are all referenced in a map by a single MicroStream root object (``MicrostreamRoot``). This way it is possible to store the modified objects from all stored after the global commit in a single atomic call of the ``storeAll`` method.
 
 === Using the MicroStream Persistence Adapter
 
@@ -37,9 +41,10 @@ With this the following example shows how to use the persistence adapter:
           = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
       // start a MicroStream storage manager
       EmbeddedStorageManager storageManager = createMicroStreamStorageManager();
-      // setBase.createEmbeddedStorageManager();
-      // set the persistence adapter extension using the storage manager
-      objectTypeSpec.setPersistenceAdapter(new MicrostreamPersistenceAdapter<>(storageManager));
+      // create MicroStream storage:
+      MicrostreamStorage storage = new MicrostreamStorage(storageManager);
+      // create and set the persistence adapter extension
+      objectTypeSpec.setPersistenceAdapter(new MicrostreamPersistenceAdapter<>(storage));
       JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
       // create some objects
       container.withLocalTx(() -> {
@@ -55,8 +60,10 @@ With this the following example shows how to use the persistence adapter:
           = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
       // start a MicroStream storage manager
       EmbeddedStorageManager storageManager = createMicroStreamStorageManager();
-      // set the persistence adapter extension using the storage manager
-      objectTypeSpec.setPersistenceAdapter(new MicrostreamPersistenceAdapter<>(storageManager));
+      // create MicroStream storage:
+      MicrostreamStorage storage = new MicrostreamStorage(storageManager);
+      // create and set the persistence adapter extension
+      objectTypeSpec.setPersistenceAdapter(new MicrostreamPersistenceAdapter<>(storage));
       JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
       // check the objects are still in the store
       container.withLocalTx(() -> {

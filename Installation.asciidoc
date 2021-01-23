@@ -90,14 +90,13 @@ A maven settings file providing access to the repository could look like:
       <repositories>
         <repository>
           <id>github</id>
-			<name>JanWiemer</name>
+	  <name>JanWiemer</name>
           <url>https://maven.pkg.github.com/JanWiemer/jacis</url>
         </repository>
       </repositories>
     </profile>
   </profiles>
-
-	<servers>
+  <servers>
       <server>
         <id>github</id>
         <username>JanWiemer</username>

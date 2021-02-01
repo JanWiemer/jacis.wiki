@@ -24,6 +24,6 @@ Object adapters supporting a protected read only access to the committed instanc
 
 The default implementation is the ``JacisCloningObjectAdapter`` based on the Java clone method. Using this implementation requires the value objects to implement a proper clone method. The advantage is that this implementation can be streamlined to clone the objects with maximum performance. The drawback is that the clone method has to be implemented (and maintained). 
 
-An alternative implementation is the ``JacisMicrostreamCloningObjectAdapter`` implementing the ``cloneValue`` method based on thehttps://microstream.one/[MicroStream] serialization implementation. This avoids the need to implement the clone method.
+An alternative implementation is the ``JacisMicrostreamCloningObjectAdapter`` implementing the ``cloneValue`` method based on the https://microstream.one/[MicroStream] serialization implementation. This avoids the need to implement the clone method.
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Read-Only-Mode-Adapter[Read Only Mode Adapter]__

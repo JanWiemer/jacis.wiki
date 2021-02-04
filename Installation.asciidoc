@@ -55,7 +55,7 @@ repositories {
 }
 ----
 
-Note that the maven repository at gitHub can only be accesses using a security token (system property "githubPAT" above). Since it is anyway possible to download the artifacts it is safe to publish this security token here: "githubPAT=654f72dbc23aaeb0606c5fbff98c0a6e1406a506". If you are using the gradle file from above you have to pass this token as a JVM argument (starting with "-D") to gradle. If you use the Eclipse buildship plugin you can add this to the gradle preferences page under JVM Arguments (add entry "-DgithubPAT=654f72dbc23aaeb0606c5fbff98c0a6e1406a506").
+Note that the maven repository at gitHub can only be accesses using a security token (system property "githubPAT" above). Since it is anyway possible to download the artifacts it is safe to publish this security token here: "githubPAT=3a2355ceaed919fb4ff19f8ea14f98424c7aba8a". If you are using the gradle file from above you have to pass this token as a JVM argument (starting with "-D") to gradle. If you use the Eclipse buildship plugin you can add this to the gradle preferences page under JVM Arguments (add entry "-DgithubPAT=3a2355ceaed919fb4ff19f8ea14f98424c7aba8a").
 
 A little example project based on gradle using JACIS can be found here: https://github.com/JanWiemer/jacisexampleprj[https://github.com/JanWiemer/jacisexampleprj]
 
@@ -100,7 +100,7 @@ A maven settings file providing access to the repository could look like:
       <server>
         <id>github</id>
         <username>JanWiemer</username>
-        <password>654f72dbc23aaeb0606c5fbff98c0a6e1406a506</password>
+        <password>3a2355ceaed919fb4ff19f8ea14f98424c7aba8a</password>
       </server>
     </servers>
 </settings>

@@ -55,7 +55,7 @@ repositories {
 }
 ----
 
-Note that the maven repository at gitHub can only be accesses using a security token (system property "githubPAT" above). Since it is anyway possible to download the artifacts it is safe to publish this security token here: "githubPAT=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". If you are using the gradle file from above you have to pass this token as a JVM argument (starting with "-D") to gradle. If you use the Eclipse buildship plugin you can add this to the gradle preferences page under JVM Arguments (add entry "-DgithubPAT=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").
+Note that the maven repository at gitHub can only be accesses using a security token (system property "githubPAT" above). Since it is anyway possible to download the artifacts it is safe to publish this security token (PAT) here (for the actual token see below). If you are using the gradle file from above you have to pass this token as a JVM argument (starting with "-D") to gradle. If you use the Eclipse buildship plugin you can add this to the gradle preferences page under JVM Arguments (add entry "-DgithubPAT=@PAT@", for the actual value of @PAT@ see below). Please do never commit the value of the token to github, otherwise the token will be invalidated automatically!
 
 A little example project based on gradle using JACIS can be found here: https://github.com/JanWiemer/jacisexampleprj[https://github.com/JanWiemer/jacisexampleprj]
 
@@ -100,7 +100,7 @@ A maven settings file providing access to the repository could look like:
       <server>
         <id>github</id>
         <username>JanWiemer</username>
-        <password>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</password>
+        <password>@PAT@</password>
       </server>
     </servers>
 </settings>
@@ -109,5 +109,25 @@ A maven settings file providing access to the repository could look like:
 A little example project based on gradle using JACIS can be found here: 
 https://github.com/JanWiemer/jacis-bank-demo[https://github.com/JanWiemer/jacis-bank-demo]
 
+=== Access Token
+
+To access the repository you need an access token as described above.
+In the chapters above the token is represented by the string "@PAT@" (personal access token).
+You have to replace this string by the actual token:
+
+----
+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
+----
+
+(!) Please note that you must not commit this token in any form to a file in github!
+Otherwise github will notice this and invalidate the token!
+
+For safety I generate a second token that can by tried if the first one does not work:
+
+----
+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
+----
+
+For details see also this https://github.community/t/download-from-github-package-registry-without-authentication/14407/61 [discussion].
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Getting-Started[Getting Started]__

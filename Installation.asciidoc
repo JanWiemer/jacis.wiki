@@ -119,8 +119,8 @@ You have to replace this string by the actual token:
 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
 ----
 
-(!) Please note that you must not commit this token in any form to a file in github!
-Otherwise github will notice this and invalidate the token!
+IMPORTANT: Please note that you must not commit this token in any form to a file in github! Otherwise github will notice this and invalidate the token!
+
 
 For safety I generate a second token that can by tried if the first one does not work:
 

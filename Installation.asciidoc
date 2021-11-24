@@ -128,6 +128,6 @@ For safety I generate a second token that can by tried if the first one does not
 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
 ----
 
-For details see also this https://github.community/t/download-from-github-package-registry-without-authentication/14407/61 [discussion].
+For details see also this https://github.community/t/download-from-github-package-registry-without-authentication/14407/61[discussion].
 
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Getting-Started[Getting Started]__

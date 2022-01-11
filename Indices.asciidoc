@@ -5,4 +5,14 @@ Since version 2.0.12 JACIS supports unique and non-unique indices.
 
 TODO: Indices still have to be described in detail!
 
+[source,java]
+----
+    JacisContainer container = new JacisContainer();
+    JacisObjectTypeSpec<String, Account, Account> objectTypeSpec //
+        = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
+    JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
+
+----
+
+
 __Next Chapter: https://github.com/JanWiemer/jacis/wiki/Tracked-Views[Tracked Views]__

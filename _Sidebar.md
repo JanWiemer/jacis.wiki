@@ -12,6 +12,7 @@
   * [[Atomic Operations]]
   * [[Other Operations]]
   * [[Dirty Check]]
+  * [[Indices]]
   * [[Tracked Views]]
 * Extensions
   * [[Transaction Adapter]]

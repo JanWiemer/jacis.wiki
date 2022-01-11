@@ -36,4 +36,4 @@ Therefore to use the default dirty check doing the following is enough:
     });
 ----
 
-__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Tracked-Views[Tracked Views]__
+__Next Chapter: https://github.com/JanWiemer/jacis/wiki/Indices[Indices]__

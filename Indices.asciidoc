@@ -12,6 +12,23 @@ TODO: Indices still have to be described in detail!
         = new JacisObjectTypeSpec<>(String.class, Account.class, new JacisCloningObjectAdapter<>());
     JacisStore<String, Account> store = container.createStore(objectTypeSpec).getStore();
 
+    JacisNonUniqueIndex<Long, String, Account> balanceIdx = store.createNonUniqueIndex("BALANCE-IDX", acc -> acc.getBalance());
+
+    container.withLocalTx(() -> {
+      store.update("ACC1", new Account("Acc1").deposit(10l));
+      store.update("ACC2", new Account("Acc2").deposit(10l));
+      store.update("ACC3", new Account("Acc3").deposit(20l));
+    });
+    Collection<Account> accounts = balanceIdx.getReadOnly(10l);
+    System.out.println("accounts with balance 10 after first TX:");
+    accounts.forEach(acc -> System.out.println(" - " + acc.getName()));
+
+    container.withLocalTx(() -> {
+      store.update("ACC4", new Account("Acc1").deposit(10l));
+      Collection<Account> accounts2 = balanceIdx.getReadOnly(10l);
+      System.out.println("accounts with balance 10 in second TX:");
+      accounts2.forEach(acc -> System.out.println(" - " + acc.getName()));
+    });
 ----
 
 

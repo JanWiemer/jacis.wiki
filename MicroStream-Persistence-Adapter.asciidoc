@@ -25,8 +25,8 @@ To use the MicroStream persistence adapter we first have to include the needed d
 ----
 dependencies {
     implementation group: 'org.jacis', name: 'jacis', version: '2.0.0-SNAPSHOT'
-    implementation group: 'one.microstream', name: 'storage.embedded', version: '04.00.00-MS-GA'
-    implementation group: 'one.microstream', name: 'storage.embedded.configuration', version: '04.00.00-MS-GA'
+    implementation group: 'one.microstream', name: 'storage.embedded', version: '06.01.00-MS-GA'
+    implementation group: 'one.microstream', name: 'storage.embedded.configuration', version: '06.01.00-MS-GA'
 }
 ----
 
@@ -74,10 +74,10 @@ With this the following example shows how to use the persistence adapter:
     System.exit(1);
   }
 
-  private static EmbeddedStorageManager createMicroStreamStorageManager() {
-    EmbeddedStorageManager storageManager = Configuration.Default() //
-        .setBaseDirectory("var/data-dir")
-        .setBackupDirectory("var/backup-dir")
+  protected static EmbeddedStorageManager createMicroStreamStorageManager() {
+    EmbeddedStorageManager storageManager = EmbeddedStorageConfigurationBuilder.New() //
+        .setStorageDirectory("var/data-dir") //
+        .setBackupDirectory("var/backup-dir") //
         .createEmbeddedStorageFoundation() //
         .createEmbeddedStorageManager();
     return storageManager;
@@ -89,7 +89,7 @@ It is also possible to read the MicroStream configuration from a configuration f
 [source,java]
 ----
   protected static EmbeddedStorageManager createMicroStreamStorageManager() {
-    EmbeddedStorageManager storageManager = Configuration.LoadIni("microstream.ini") //
+    EmbeddedStorageManager storageManager = EmbeddedStorageConfiguration.load("microstream.ini") //
         .createEmbeddedStorageFoundation() //
         .createEmbeddedStorageManager();
     return storageManager;

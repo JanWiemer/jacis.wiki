@@ -24,7 +24,7 @@ To use the MicroStream persistence adapter we first have to include the needed d
 [source,gradle]
 ----
 dependencies {
-    implementation group: 'org.jacis', name: 'jacis', version: '2.0.0-SNAPSHOT'
+    implementation group: 'io.github.janwiemer', name: 'jacis', version: '2.1.22'
     implementation group: 'one.microstream', name: 'storage.embedded', version: '06.01.00-MS-GA'
     implementation group: 'one.microstream', name: 'storage.embedded.configuration', version: '06.01.00-MS-GA'
 }
